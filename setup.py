@@ -18,6 +18,7 @@ setuptools.setup(
         'tensorflow>=2.4.0',
         'scikit-learn',
         'statsmodels',
+        'pandas',
     ],
     packages=['codacore'],
     classifiers=[

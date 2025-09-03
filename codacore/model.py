@@ -1,5 +1,6 @@
 
 import numpy as np
+import pandas as pd
 from time import time
 import statsmodels.api as sm
 from sklearn.metrics import log_loss
@@ -20,7 +21,8 @@ class CodaCore:
             ensemble_max_size=10,
             cv_params=None,
             opt_params=None,
-            verbose=False
+            verbose=False,
+            zero_imputation=False
         ):
         """
         A CodaCore model
@@ -41,6 +43,7 @@ class CodaCore:
         self.cv_params = self.set_cv_params(cv_params)
         self.opt_params = self.set_opt_params(opt_params)
         self.verbose = verbose
+        self.zero_imputation = zero_imputation
         self.ensemble = []
         if objective != 'binary_classification':
             raise NotImplementedError
@@ -90,8 +93,15 @@ class CodaCore:
         :return:
         """
 
-        if np.any(x == 0):
-            raise ValueError("The data contain zeros. Please impute prior to modeling.")
+        if isinstance(x, pd.DataFrame):
+            x = x.values
+
+        if self.zero_imputation:
+            if np.any(x == 0):
+                x = x + 1
+        else:
+            if np.any(x == 0):
+                raise ValueError("The data contain zeros. Please impute prior to modeling or set zero_imputation=True.")
 
         if np.any(x.sum(axis=1) != 1.0):
             x = x / x.sum(axis=1, keepdims=True)

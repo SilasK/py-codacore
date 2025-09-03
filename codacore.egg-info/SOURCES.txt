@@ -1,0 +1,13 @@
+LICENSE
+README.md
+setup.py
+codacore/__init__.py
+codacore/datasets.py
+codacore/model.py
+codacore.egg-info/PKG-INFO
+codacore.egg-info/SOURCES.txt
+codacore.egg-info/dependency_links.txt
+codacore.egg-info/requires.txt
+codacore.egg-info/top_level.txt
+tests/test_codacore.py
+tests/test_pandas.py
